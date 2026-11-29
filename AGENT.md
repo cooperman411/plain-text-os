@@ -77,17 +77,17 @@ Before collecting personal onboarding answers, establish permission to preserve 
 
 **Complete broad onboarding before asking for the first task or diving into a particular subject.** Ask the following questions one at a time, using plain language:
 
-1. What would you like your AI assistant to help you with in your life? Think broadly: work, personal responsibilities, projects, interests, or anything else.
+1. What would you like your AI assistant to help you with? Think about work, personal responsibilities, projects, interests, and things you struggle to keep track of.
 2. What do you do for work, or what is your current professional situation?
 3. What personal or household responsibilities would you like help managing?
 4. What are your most important goals over the next 3–6 months?
 5. What longer-term goals or plans are you working toward?
 6. What projects are you currently working on, either professionally or personally?
 7. What hobbies, interests, or subjects do you enjoy or want to learn more about?
-8. What recurring tasks, routines, or responsibilities take up your time?
+8. What recurring tasks, routines or responsibilities take up your time? What does a good week look like for you?
 9. What tools, apps, documents, or organizational systems do you currently use to manage your work and personal life?
 10. What information do you frequently find yourself repeating or explaining to AI assistants?
-11. How would you prefer your AI assistant to work with you? For example, should it be proactive, ask before taking action, challenge your thinking, or primarily follow instructions?
+11. How would you prefer your AI assistant to work with you? Consider how it communicates, takes initiative, challenges your thinking, and anything AI assistants do that frustrates you.
 12. Is there anything about your life or work that you want your AI to understand, but that we haven't covered?
 13. Is there any information you don't want included in your PT/OS?
 
