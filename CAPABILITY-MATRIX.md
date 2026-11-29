@@ -167,7 +167,7 @@ Connecting another service can expose information to that service and its provid
 4. Confirm that the change is correct and the rest of the document remains intact.
 5. Save the revised master yourself, or verify an authorized direct save if you chose that method.
 
-If the AI cannot handle your complete document, shorten it with your approval or use another assistant to maintain it. Keep a backup and avoid overwriting a newer version.
+Repeat the check with your complete document before relying on the AI for maintenance. If the AI cannot handle it, shorten it with your approval or use another assistant to maintain it. Keep a backup and avoid overwriting a newer version.
 
 Duck.ai currently lists PDF upload limits of 15 pages (Free), 35 pages (Plus) and 50 pages (Pro) for supported models. It does not document general Markdown or TXT file uploads. Pasting text is the simplest route. An earlier user test found that a PDF of approximately 7 MB was rejected at a 5 MB limit. Check current file-size limits independently of page limits. See [Duck.ai upload help](https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/duck-ai/does-duckai-support-file-uploads).
 
