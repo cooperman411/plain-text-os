@@ -1,210 +1,196 @@
-# PT/OS Capability Matrix
+# PT/OS AI Compatibility Guide
 
-This guide helps determine whether your AI can maintain files you own.
+Reviewed: November 29, 2026
 
-Reviewed: October 28, 2026. This document replaces the earlier single-file-first recommendations. It focuses on whether an AI can read, create, and update files in persistent storage. Product features change quickly, so verify capabilities in the account and environment being used.
+PT/OS works with many AI assistants. Choose the edition based on how you want to keep your information. Check the tools in the AI product you actually use; capabilities vary by plan, device, region, settings and permissions.
 
-Your AI uses this guide during setup. You can also use it to compare platforms.
+This guide is identical in both PT/OS repositories. It is a reference for the AI and for anyone comparing platforms. You do not need to read it to get started.
 
-## What Qualifies for Workspace?
+## 1. Minimum Requirements
 
-PT/OS Workspace requires all of the following:
+### PT/OS One
 
-1. **Read:** The AI can open the current files in the selected location.
-2. **Create:** The AI can create a new file or supported document there.
-3. **Update:** The AI can edit an existing file without requiring the person to copy and replace its contents manually.
-4. **Persist:** The files remain available after the conversation ends.
-5. **Verify:** The AI can confirm that its changes were saved to the intended location.
-6. **Export:** The person can retrieve or export the files independently of the AI service.
+Keep one plain-text document, preferably a .txt or .md file on your own computer. Paste its contents into an AI conversation, or upload it if the AI supports that format. Ask the AI for the complete revised document when you want to update it. Save that version as your master copy.
 
-Check the tools available in the current configuration. A chat assistant, desktop agent, cloud agent, and connected app can behave differently even when they use the same model.
+The only requirements are that the AI can read the text, use the instructions and return the complete updated document. A file download is convenient but optional. You can use a private cloud document or another storage location if you prefer. No connector, coding tool or subscription to a particular AI service is required.
 
-**Do not count uploaded reference files or chat history as writable storage.** A Project, Library, Gem, Notebook, or similar collection may remember uploaded documents but still leave the user responsible for replacing them. That is not sufficient for PT/OS Workspace.
+Keep the document compact enough to use with your preferred AI. The design ceilings remain 15 PDF pages, 5 MB and 20,000 tokens. These are separate limits and do not guarantee compatibility with every assistant. Prefer a much shorter document when possible. A PDF can help with upload-only interfaces, but retain an editable text master.
 
-### Classification
+Start: [PT/OS One](https://github.com/cooperman411/plain-text-os-one).
 
-- **Documented route:** Vendor documentation identifies a plausible persistent read/write path. The setup must still pass the Workspace file test.
-- **Conditional route:** A capable product or connector may support Workspace, but the required editing and persistence have not been established for the specific configuration. Test before recommending.
-- **PT/OS One route:** Ordinary chat or uploaded-file access does not provide reliable persistent write-back. Use the separate single-document product.
+### PT/OS Workspace
 
-Test the actual account, plan, permissions and device before relying on a classification.
+Workspace requires an AI that can:
 
-### Mandatory File Test
+1. Read files in the location you choose.
+2. Create files there.
+3. Update existing files there without requiring you to replace them manually.
+4. Access those files in a later session.
+5. Verify that its changes were saved.
+6. Let you retrieve or export the files independently of the AI service.
 
-Before creating a workspace, ask approval to use an intended storage location. Create a small test file (or use an approved initial file), read it back, edit that same file, and read the revision back. Remove a temporary test file only with authorization. Confirm that it is saved in persistent storage the person can access. If the test fails, explain the missing capability and stop Workspace setup. Never infer write access from a connector's ability to search or summarize files.
+Chat history, attached reference files and generated downloads alone do not meet these requirements. A connector that searches files may not be able to edit them. A persistent cloud computer may qualify if the user can access and export its files.
 
-## Platform Summary
+Start: [PT/OS Workspace](https://github.com/cooperman411/plain-text-os).
 
-| AI / Configuration | Workspace assessment | Viable storage route or limitation |
+## 2. AI Platforms and Capabilities
+
+The classifications apply to a specific product and storage route, rather than an entire AI company.
+
+- **Tested (T):** The complete Workspace file test in section 6 passed in a recorded configuration.
+- **Documented (D):** Official documentation describes a credible persistent read/write route. Test it in your own environment.
+- **Conditional (C):** A connector, agent or other tool offers a possible route, but one or more file requirements need confirmation.
+- **One (O):** Suitable for a single portable document. No qualifying Workspace route has been established for this configuration.
+
+A user-confirmed write is useful evidence, but it is not a completed Workspace test unless the full test and configuration are recorded. One works in any of these environments if the AI can handle the entire document.
+
+| AI product or mode | Capabilities beyond ordinary chat | Workspace route |
 |---|---|---|
-| **ChatGPT with file-writing tools** | Documented route | GitHub write access; desktop Work/Codex local folder; authorized Google Docs/Drive edits |
-| ChatGPT Projects with uploaded files only | PT/OS One route | Project knowledge is not proof of in-place file editing |
-| **Claude Cowork / Claude Code** | Documented route | Approved local folders; Google Docs edits when the required connectors are enabled |
-| Claude chat Projects with uploads only | PT/OS One route | Persistent references do not establish writable source files |
-| **Gemini with an authorized editing tool** | Conditional route | Verify actual create/edit access in Google Drive or a local agent environment |
-| **Grok with GitHub write tools / Grok Bot** | Conditional route | Verify the specific connector or cloud workspace can edit and retain files |
-| **Microsoft Copilot Cowork** | Documented, restricted route | Supported Office documents in OneDrive or SharePoint; confirm account and permissions |
-| Consumer Copilot chat without write tools | PT/OS One route | Chat or cloud-file search alone is insufficient |
-| **Mistral Vibe Code** | Conditional route | A configured local coding workspace may supply read/write access |
-| Mistral chat Projects/Libraries | PT/OS One route | Persistent uploads are not verified source-file editing |
-| Brave Leo | PT/OS One route | No verified persistent file write-back |
-| Duck.ai | PT/OS One route | Paste or upload documents; no verified persistent file write-back |
-| **Perplexity Portable Computer** | Conditional route | Qualifying local setup with confirmed read/write permissions |
-| Perplexity Projects / Drive connector | PT/OS One route | Imported files are snapshots; the Drive connector does not edit source content |
-| **Hermes Agent (local or hosted)** | Documented route | Persistent agent workspace; verify access and export on hosted installations |
-| Hermes model in ordinary chat | PT/OS One route | The model itself supplies no persistent filesystem |
-| **OpenClaw** | Documented route | Local or hosted agent workspace, with restricted permissions |
-| **Muse with a writable connected folder** | Conditional route | Check file-content updates in Dropbox, Drive, or approved local files |
-| DeepSeek consumer chat | PT/OS One route | No verified persistent file write-back |
-| Lumo consumer chat / Projects | PT/OS One route | Proton Drive access does not establish in-place editing |
-| Qwen consumer chat | PT/OS One route | No verified persistent file write-back |
+| ChatGPT chat with tools | Uploads, downloadable files, plugins, scheduled tasks | D: authorized GitHub or Google Docs writes; check actual tools |
+| ChatGPT Work / Codex | Files, local or cloud execution, browser and app use, reusable skills | D: approved local folder or writable connected storage |
+| ChatGPT Dots | Ongoing tasks, cloud computer, plugins, proactive assistance, delegation to Work/Codex | C: verify the delegated or connected storage route |
+| ChatGPT Space | Persistent editable pages and folders | C: verify same-item editing, persistence and independent export |
+| Claude chat | Uploads, downloadable files, connectors, Google Workspace editing | D: authorized native Google document editing |
+| Claude Cowork / Code | Local file tools, connected apps, skills, scheduled Cowork tasks | D: approved local folder or writable connected storage |
+| Claude Duet | Proactive assistance, background tasks, cloud browser, connected apps | C: external writable storage; Duet does not directly edit local files or existing Claude work |
+| Gemini chat / Google Workspace | File generation, document editing, Google Workspace apps | D: native Google document route; verify repeat access and updates |
+| Gemini Spark | Cloud tasks, schedules, skills, browser use, custom connected apps | C: verify that the selected external master can be edited |
+| Google Antigravity | Local project tools, coding agents, browser and MCP | D: approved local folder |
+| Grok chat | Documents, connected apps and custom connectors where available | C: verify connector write operations |
+| Grok Bot | Cloud computer, persistent work, external apps, custom tools | C: verify persistent files and export or writable external storage |
+| Microsoft Copilot chat | Document creation and Microsoft 365 integration where enabled | O without verified write access |
+| Microsoft Copilot Cowork | Native Office document edits, skills, plugins, tasks | D: OneDrive or SharePoint |
+| Mistral Vibe Chat | Ordinary chat, document tools where available | O without verified write access |
+| Mistral Vibe Work | Connectors, workflows, skills, scheduled tasks | C: verify writes through the selected connector |
+| Mistral Vibe Code | Local files, commands, repository operations, remote sessions | D: approved local folder or repository |
+| Lumo chat / Projects | Document context, downloadable Creations | O without verified write access |
+| Lumo Desktop | Local files, shell, connectors, skills, schedules | D: local file route; GitHub write user-confirmed |
+| Meta Muse | Cloud agent, Mac file/app access, connectors, reminders and proactive work | C: local or connected storage; GitHub write user-confirmed |
+| Perplexity chat / imported Project files | Research, uploads, connected search | O without verified write access |
+| Perplexity Computer / Personal Computer / Portable Computer | Agent tasks, connectors, local folder access on supported configurations, skills and schedules | D: documented local-folder read/save route; test same-file updates |
+| Hermes Agent | Local or hosted agent, file tools, memory, skills, schedules and MCP | D: persistent authorized agent folder |
+| OpenClaw | Local or hosted workspace, file tools, skills and automation | D: persistent authorized agent folder |
+| DeepSeek consumer chat | Ordinary chat and uploads where supported | O |
+| DeepSeek Harness | Developer agent, desktop workspace, file editing and commands | D: approved local folder |
+| Qwen consumer chat | Ordinary chat and uploads where supported | O |
+| Qwen Code | Local project files, commands, commits and MCP | D: approved local folder |
+| Brave Leo | Chat, memory, PDF attachments on supported devices | O |
+| Duck.ai | Chat, images and PDF attachments for supported models | O |
+
+An advanced AI may also work with email, calendars, customer records, browser sessions, reusable instructions (skills) and automations. These are optional PT/OS capabilities. They do not establish persistent file access by themselves. Scheduled, background and proactive work differ by product; verify that the particular action is supported and authorized.
+
+## 3. Storage Compatibility
+
+Plain-text files are the preferred format for Workspace as well as One. Native cloud documents are fine if the AI can maintain them and you can export your information.
+
+The following table compares likely Workspace storage routes. D = documented write route, C = conditional route (test the required write action), U = user-confirmed GitHub write, R = read/import route only, and ? = write route not established in this review. A dash means no qualifying route was identified for that mode. These are not universal permissions.
+
+| Product or mode | Local files | GitHub | Google Docs | Google Drive files/folders | Other storage |
+|---|---|---|---|---|---|
+| ChatGPT with plugins / Work / Codex | D (desktop/local) | D | D | C | Space C; other plugins C |
+| Claude chat / Cowork / Code | D (Cowork/Code) | C | D | C | Other connector storage C |
+| Claude Duet | - | C | C | C | Connected services C |
+| Gemini / Spark / Antigravity | D (Antigravity) | C | D (Google Docs) | C | Spark cloud and connected apps C |
+| Grok / Grok Bot | ? | C | C | C | Bot cloud computer C; OneDrive/SharePoint C |
+| Copilot Cowork | - | C | ? | ? | OneDrive/SharePoint native Office documents D |
+| Mistral Vibe Work / Code | D (Code) | D (Code repository operations) | C | C | SharePoint and other connectors C |
+| Lumo Desktop | D | U | C | C | Dropbox C; Proton Drive context is not proof of write-back |
+| Muse | C (Mac) | U | C | C | Cloud computer and Dropbox C |
+| Perplexity Computer | D (supported local folder) | C | C | C | Connected OneDrive/SharePoint C |
+| Hermes Agent / OpenClaw | D | C | C | C | Hosted agent files D if persistent and exportable |
+| DeepSeek Harness / Qwen Code | D | C (Git or an authorized tool) | C (if a suitable tool is available) | C (if a suitable tool is available) | Agent workspace D if user-owned and persistent |
+| Ordinary chat without write tools, including Brave Leo and Duck.ai | - | - | - | - | One: keep your own file |
+
+Google Docs editing is separate from editing arbitrary .md or .txt files in Google Drive. A repository search connection is separate from a GitHub commit operation. Check the exact action required, rather than treating access to the service as write permission.
+
+For GitHub, use a private personal repository, not the public starter repository. Other Git hosts such as GitLab or Bitbucket may work through authorized Git or connector tools. For Google Drive, Dropbox, OneDrive or Proton Drive, verify the actual file format and edit operation. For an agent's cloud computer, confirm that files survive the session and that you can export them. A session sandbox or a synced copy is not necessarily the master.
+
+Perplexity's standard Google Drive search/import connection has historically been read-only for source contents. Computer may have different tools; test the actual write action rather than assuming that a Project import edits the original. See [Google Drive connector documentation](https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive).
+
+## 4. Connectors and Platform References
+
+A connector gives an AI access to an external service. It might allow search, reading, editing or other actions. Only use the permissions needed for the task. The links below lead to the provider's documentation or directory. Examples are selective, not a complete inventory, and may differ between modes.
+
+| Provider | Relevant connector examples and reference | Custom MCP |
+|---|---|---|
+| ChatGPT | GitHub, Google Drive/Docs, Gmail, other plugins. [Plugin guide](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) and [Google Drive setup](https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt). | [Supported configurations](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) |
+| Claude | GitHub, Google Workspace, Slack, other connectors. [Connector guide](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities) and [directory](https://claude.com/connectors). | [Remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp); desktop options differ |
+| Gemini | Google Workspace apps, other connected apps. [Connected Apps](https://support.google.com/gemini/answer/13695044). | [Spark custom apps](https://support.google.com/gemini/answer/17209137); [Antigravity](https://antigravity.google/docs/learn/how-agents-work/) |
+| Grok | GitHub and cloud/business services where offered. [Connector guide](https://docs.x.ai/grok/connectors); [Bot files](https://docs.x.ai/grok-bot/files-and-results). | Supported in configured Grok/Bot environments; see connector guide |
+| Copilot Cowork | OneDrive, SharePoint, Microsoft 365, partner plugins such as Salesforce and Jira. [Cowork extensions](https://learn.microsoft.com/copilot/cowork/whats-new). | Custom skills and plugins documented; arbitrary MCP availability not established here |
+| Mistral Vibe | GitHub, Google Drive, Gmail, Outlook, Slack, Notion, SharePoint and others. [Work connectors](https://docs.mistral.ai/vibe/work/web/connectors). | Work and [Code](https://docs.mistral.ai/vibe/code/cli/mcp-servers) |
+| Lumo Desktop | Filesystem, shell, Proton Mail via Bridge, Slack, Atlassian, Dropbox, Google Drive. [Connectors](https://proton.me/support/lumo-connectors). | Local and remote MCP |
+| Muse | Gmail, calendar and other services; check Settings > Connectors. [Connector guide](https://www.meta.com/en-gb/help/superintelligence/1687253048996149/). | Custom connectors documented; verify MCP transport and authentication in the actual product |
+| Perplexity | GitHub, Google Drive, OneDrive, SharePoint, Gmail, Slack and others. [Computer connector overview](https://www.perplexity.ai/en-GB/hub/workshops/introducing-perplexity-computer). | [Remote connectors](https://www.perplexity.ai/changelog/what-we-shipped---march-13-2026) |
+| Hermes Agent | Install only the tools or integrations needed. [Agent documentation](https://hermes-agent.nousresearch.com/). | Configured MCP tools |
+| OpenClaw | Install only the tools or integrations needed. [Documentation](https://docs.openclaw.ai/). | [Configured MCP tools](https://docs.openclaw.ai/automation/cron-jobs/payloads) |
+| DeepSeek Harness | File and development tools. [Tool catalog](https://github.com/DeepSeek-ai/DeepSeek-Harness/blob/master/docs/tool-catalog.md). | Check current tool configuration |
+| Qwen Code | External tools and sources such as Google Drive, Slack and Figma. [Qwen Code documentation](https://qwenlm.github.io/qwen-code-docs/en/index). | [MCP setup](https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/) |
+| Brave Leo / Duck.ai / ordinary chat without connectors | No qualifying external file-write route established. [Leo](https://brave.com/leo/) and [Duck.ai uploads](https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/duck-ai/does-duckai-support-file-uploads). | Not established |
+
+### Product Documentation
+
+- ChatGPT: [Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex), [file editing in Work](https://help.openai.com/en/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt-work), [Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [Space](https://help.openai.com/en/articles/20001549-getting-started-with-space-in-chatgpt).
+- Claude: [Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile), [Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), [Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet).
+- Google: [Gemini file editing](https://blog.google/innovation-and-ai/products/gemini-app/edit-files-directly/), [Google Workspace document tools](https://blog.google/products-and-platforms/products/workspace/gemini-workspace-updates-march-2026/), [Spark](https://support.google.com/gemini/answer/17094507), [Antigravity](https://antigravity.google/docs/learn/how-agents-work/).
+- Grok: [Bot](https://docs.x.ai/grok-bot/overview), [files and results](https://docs.x.ai/grok-bot/files-and-results).
+- Microsoft: [Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork), [file operations and limitations](https://learn.microsoft.com/copilot/cowork/responsible-ai/copilot-cowork-application-card).
+- Mistral: [Work, Code and Chat](https://docs.mistral.ai/vibe/choose-chat-work-code), [Vibe Code](https://docs.mistral.ai/vibe/code/overview).
+- Proton: [Lumo Desktop](https://proton.me/blog/lumo-desktop-features), [Creations](https://proton.me/support/lumo-creations).
+- Meta: [Muse Help Center](https://www.meta.com/en-gb/help/superintelligence/1303670544995562/), including Mac file and app access and connector permissions.
+- Perplexity: [Personal Computer](https://www.perplexity.ai/personal-computer-setup), [local Project folders](https://www.perplexity.ai/changelog/ultrafast-computer-models-decisions-api-and-connector-controls).
+- DeepSeek: [Harness](https://github.com/DeepSeek-ai/DeepSeek-Harness), [desktop documentation](https://github.com/DeepSeek-ai/DeepSeek-Harness/blob/master/apps/desktop/README.md).
+- Brave Leo: [PDF attachments](https://brave.com/whats-new/leo-pdf-attachments/), [memory](https://brave.com/whats-new/leo-memories/).
+
+## 5. Optional Integration Methods
+
+Use an existing authorized connection first. If it cannot perform the required action, consider another route only if the person wants it.
+
+| Method | When to use it |
+|---|---|
+| Native connector | The AI already offers a connection to the service with the required actions. |
+| Third-party integration service | A native connector is missing or limited. For example, [Composio Connect](https://docs.composio.dev/docs/composio-connect) provides a remote MCP connection to many services, including GitHub, Google Docs, Google Drive and Gmail. See its [toolkit directory](https://docs.composio.dev/toolkits). |
+| Custom MCP server | The AI supports the Model Context Protocol (MCP), and a compatible server exposes the required tools. For example, the [GitHub MCP server](https://github.com/github/github-mcp-server). |
+| Direct API, command line or authorized browser | A capable agent has the necessary tools and permissions, and the service permits the operation. Use this when appropriate, rather than making it a setup requirement. |
 
-## Platform Notes
+MCP is a way for AI applications to use external tools. Local and remote servers, authentication methods, write tools and account restrictions differ. Support for MCP does not guarantee that every server, service or action works. Composio can be useful when the host supports its connection method and the user authorizes the relevant app. It is an optional service, not a PT/OS dependency.
 
-### 1. ChatGPT (OpenAI)
+Connecting another service can expose information to that service and its providers. Review permissions, privacy practices and applicable costs. Do not connect accounts, install software, enable broad filesystem access or buy a subscription without approval. Keep credentials out of PT/OS files. Recheck tool permissions and actual results before changing the master.
 
-**Workspace route:** Use ChatGPT with verified GitHub write permissions, Work or Codex with an approved local folder, or a connected Google Drive account with supported create/edit actions. Google Docs, Sheets, and Slides can be edited in place where the action is enabled and authorized. ChatGPT Projects can hold persistent context, but uploaded Project files alone are not a writable folder.
+## 6. Compatibility Tests
 
-**Checks:** Confirm the actual mode, plan, connector permissions, destination, and write operation. Local files require the relevant desktop environment; cloud access does not imply access to a user's computer. A Google Docs-based workspace may be practical, but exportable copies are important when moving to another AI.
+### One: Read and Return
 
-Sources: [OpenAI Work file editing](https://help.openai.com/en/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt-work) · [Google Drive setup](https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt) · [Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex)
+1. Give the AI a short sample of your document, preferably pasted text.
+2. Ask it to identify one or two details from the sample.
+3. Request a small update and the complete revised text.
+4. Confirm that the change is correct and the rest of the document remains intact.
+5. Save the revised master yourself, or verify an authorized direct save if you chose that method.
 
-### 2. Claude (Anthropic)
+If the AI cannot handle your complete document, shorten it with your approval or use another assistant to maintain it. Keep a backup and avoid overwriting a newer version.
 
-**Workspace route:** Claude Cowork can read and write approved local folders when the Claude Desktop app provides access. Claude Code can work directly with files in an authorized project directory. Claude can also edit native Google Docs, Sheets, and Slides using the relevant connectors; an ordinary Google Drive search connection is not the same as authorization to edit.
+Duck.ai currently lists PDF upload limits of 15 pages (Free), 35 pages (Plus) and 50 pages (Pro) for supported models. It does not document general Markdown or TXT file uploads. Pasting text is the simplest route. An earlier user test found that a PDF of approximately 7 MB was rejected at a 5 MB limit. Check current file-size limits independently of page limits. See [Duck.ai upload help](https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/duck-ai/does-duckai-support-file-uploads).
 
-**Checks:** For local files, the desktop app must remain available while cloud sessions access the folder. Claude Projects and their uploaded knowledge files are not automatically updated by Cowork. Test the intended source document rather than assuming Project context is the master copy.
+### Workspace: Mandatory File Test
 
-Sources: [Cowork across devices](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) · [Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors)
+Before setup, confirm the exact location with the person. With permission:
 
-### 3. Google Gemini
+1. Create a small test file (or an approved initial file) in that location.
+2. Read it back.
+3. Edit that same file.
+4. Read the revised file back and confirm the change.
+5. Confirm that it remains accessible in a later session and the person can retrieve or export it independently.
 
-**Workspace route:** Google Drive is the natural candidate, and some Gemini surfaces can work with documents there. A developer-focused local environment, such as Antigravity, may also provide file tools. The former matrix's recommendation to place one master document inside a Gem or Notebook is insufficient for Workspace unless the AI can edit that persistent master directly.
+Remove a temporary test file only with authorization. Record the product and mode, storage route, date, observed results and any restrictions. If the test fails, explain the missing capability and stop Workspace setup. Ask before switching storage locations. Use One if persistent write access is not available.
 
-**Checks:** Verify both creation and repeat editing of the selected documents in the actual Gemini product. Do not assume that being able to reference a Drive document, save a new document, or update content inside a document editor also authorizes maintenance of an entire Drive folder. Plan, device, and surface restrictions require live verification.
+A read-only connector, downloadable replacement, browser preview or copied document does not pass this test. If a tool reports success, verify the file contents. If moving between editions or assistants, preserve the original until the new master works and agree which copy is authoritative.
 
-Reference: [Google's Gemini documentation and help](https://support.google.com/gemini/)
+## 7. Research and Maintenance Notes
 
-### 4. Grok (xAI)
+The project maintainer reports successful GitHub repository updates with Lumo and Muse as of November 29, 2026. The exact connector, account configuration and complete persistent-file test were not recorded. These are user-confirmed writes, not certification of every storage route. ChatGPT GitHub repository updates have also been observed during maintenance of these repositories.
 
-**Workspace route:** A GitHub integration with confirmed commit/write tools could support a private repository. A persistent Grok Bot environment may also qualify if the person can access and export its files. The ordinary chatbot's Projects or uploaded files do not qualify by themselves.
+The November 29 review uses current official product documentation for major agent and connector changes, along with prior research for other entries. The links above support the assessments; no full cross-platform account tests were conducted during this review. Treat unknown or conditional routes as such until tested.
 
-**Checks:** Connector availability does not prove file-write scope. Verify repository permissions and read-back after a commit, or confirm that a Bot's workspace persists and remains independently exportable. Grok chatbot and Grok Bot should be evaluated separately.
+When updating this guide, record what changed, the source and date, and the tested configuration if known. Check the write action rather than assuming all connectors are equivalent. Keep prices, model version lists, exhaustive connector inventories and installation instructions out of the guide. Update both repositories together and verify that their copies are identical.
 
-Reference: [Grok connectors](https://docs.x.ai/grok/connectors)
-
-### 5. Microsoft Copilot
-
-**Workspace route:** Microsoft Copilot Cowork can edit supported Office documents stored in OneDrive or SharePoint, saving changes to the same file. This provides a credible document-based Workspace route for accounts with Cowork access and the required permissions. It does not establish that every consumer Copilot chat can maintain a folder of Markdown files.
-
-**Checks:** Verify licensing, accessible cloud location, supported document formats, and the edit action. Cowork cannot directly read or edit local device files; a locally synced OneDrive copy does not change that limit. Consumer chat and Cowork must be treated as different configurations.
-
-Sources: [Use Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork) · [Cowork limitations](https://learn.microsoft.com/en-us/microsoft-365/copilot/responsible-ai/copilot-cowork-application-card)
-
-### 6. Mistral (Vibe)
-
-**Workspace route:** Vibe Code may support a local project directory through coding tools. The normal chat experience, Projects, Libraries, and generated Canvas outputs have not been verified as an automatic edit-in-place system for external source files.
-
-**Checks:** Confirm local filesystem permissions and the same-file update cycle before setup. Creating a document and downloading it does not qualify as maintaining the original. Technical setup requirements should be explained rather than presented as a beginner default.
-
-Reference: [Mistral Vibe Code documentation](https://docs.mistral.ai/vibe/code/overview)
-
-### 7. Brave Leo
-
-**Workspace route:** No verified persistent source-file editing in ordinary Leo chat. Device-local chat history, memories, pasted text, or attached PDFs can carry context, but they do not let Leo maintain a user-controlled file collection.
-
-**Recommendation:** Use PT/OS One unless another authorized tool supplies persistent read/write access.
-
-Sources: [Brave Leo](https://brave.com/leo/) · [Leo Memories](https://brave.com/whats-new/leo-memories/)
-
-### 8. DuckDuckGo Duck.ai
-
-**Workspace route:** No verified file-writing connector or persistent agent workspace. Duck.ai can be used with pasted text or uploaded documents, but the person must keep and replace the master document outside the chat.
-
-**File limits:** User testing found that a 10-page, approximately 7 MB PDF was rejected with a 5 MB limit. A 15-page PDF ceiling was separately reported during PT/OS research; it was not established by that 10-page test. Treat the page and file-size limits as independent, check the current upload interface, and do not promise a universal token limit.
-
-**Recommendation:** PT/OS One. There is no Workspace route in ordinary Duck.ai chat.
-
-Reference: [Duck.ai privacy and chat help](https://duckduckgo.com/duckduckgo-help-pages/duckai/ai-chat-privacy)
-
-### 9. Perplexity
-
-**Workspace route:** Portable Computer may provide local read/write access on supported devices and plans. Verify that the available tool can edit persistent files and that the person can retrieve them. Standard Projects and uploaded files are not a substitute.
-
-**Important distinction:** Perplexity's Google Drive connector can search source files and import copies into Projects, but Perplexity states that it does not modify Drive file contents. Imported Project files must be imported again to reflect external edits. A read-enabled Drive connector therefore fails Workspace's write requirement.
-
-Sources: [Perplexity Google Drive connector](https://www.perplexity.ai/help-center/en/articles/12870620-connecting-perplexity-with-google-drive) · [Portable Computer](https://www.perplexity.ai/hub/blog/introducing-portable-computer-for-local-first-ai)
-
-### 10. Hermes (Nous Research)
-
-**Workspace route:** Hermes Agent provides persistent files and memory in a local or hosted agent environment. It is a plausible Workspace home when the agent can edit files, retain them between sessions, and make them available for export. The Hermes model running in an ordinary chat window does not provide those features by itself.
-
-**Checks:** Separate the model, the agent software, and any third-party managed hosting service. Local, containerized, and hosted installations have different filesystem boundaries. Verify the actual workspace path, permissions, persistence, and backup method.
-
-Reference: [Hermes Agent](https://hermes-agent.nousresearch.com/)
-
-### 11. OpenClaw
-
-**Workspace route:** OpenClaw maintains a persistent agent workspace with files used for memory, instructions, and skills. It is a natural fit for a multi-file PT/OS Workspace. An authorized folder inside that workspace is sufficient; wider access to the computer is not needed.
-
-**Checks:** Restrict tool permissions, protect credentials, and verify that the person can export and back up the workspace. Self-hosted and managed installations store files in different locations. Installation and model costs are separate from the PT/OS project.
-
-Reference: [OpenClaw documentation](https://docs.openclaw.ai/)
-
-### 12. Muse
-
-**Workspace route:** Connected cloud storage or an authorized local folder may support Workspace when the available Muse tools can both read and update existing file contents. Access to a persistent agent VM or the ability to create folders is not enough to confirm a usable, portable master copy.
-
-**Checks:** Test the actual connector, including editing an existing file and reading it back. Confirm where the files live, whether the person can browse or export them independently, and whether the connector works on the chosen device. Prior research favored Dropbox as a candidate, but reliable same-file content edits still require verification.
-
-References: Consult the current in-app connector descriptions and permission prompts. Earlier third-party feature reports are not sufficient proof of write-back.
-
-### 13. DeepSeek
-
-**Workspace route:** No verified persistent read/write storage in consumer chat. Uploads and thread history can help with context, but they do not maintain a user-controlled collection of files.
-
-**Recommendation:** PT/OS One. Reassess only if the person uses an external tool or agent environment that independently meets the Workspace test.
-
-Reference: [DeepSeek](https://www.deepseek.com/)
-
-### 14. Lumo (Proton)
-
-**Workspace route:** Lumo Projects and Proton Drive access can help users work with stored information, but this matrix has not verified repeated direct edits to the same user-controlled source file. Privacy-oriented storage alone does not meet the Workspace read/write requirement.
-
-**Recommendation:** PT/OS One for ordinary Lumo chat. Reclassify only after a supported connector or tool passes the persistent file test.
-
-Reference: [Lumo](https://lumo.proton.me/)
-
-### 15. Qwen
-
-**Workspace route:** No verified persistent source-file writing from the ordinary consumer chat interface. File uploads and conversation history are not a managed folder.
-
-**Recommendation:** PT/OS One for ordinary chat. A separate developer agent with verified filesystem access should be evaluated as that agent environment, not assumed to be a feature of Qwen chat.
-
-Reference: [Qwen](https://chat.qwen.ai/)
-
-## Format and Portability Rules
-
-Workspace prefers plain-text files, including `.md` and `.txt`, because they are easy to inspect, back up, and transfer. Native Google Docs and Microsoft Office documents are valid when the AI can edit them reliably and the person can export their contents.
-
-A document in a cloud service is not automatically available to every AI. When changing providers, check access permissions, document formats, embedded links, and dependent connectors. Keep `START-HERE.md`, or an equivalent entry document, self-contained so another AI can understand the workspace without retrieving the original PT/OS repository.
-
-For a Workspace transfer, verify the destination's read/write tools before moving the master files. Preserve the originals until the person confirms that the new copy works. When moving between editions, verify the new master, preserve or explicitly agree to summarize essential information, and choose one authoritative copy. No automatic synchronization is implied.
-
-## Guidance for AI Assistants
-
-1. Follow `AGENT.md` for setup, approval, maintenance, and security behavior.
-2. Treat this matrix as a starting point. Verify current tools, permissions, and supported actions in the actual environment.
-3. Choose a storage location only after confirming the person can access and export its contents.
-4. Run the create → read → update → read-back test before describing a configuration as Workspace-compatible.
-5. Do not recommend manual re-upload or copy-and-paste as a Workspace solution. That is the purpose of PT/OS One.
-6. Do not buy a subscription, connect a service, publish content, or enable broad filesystem access without the person's approval.
-7. State what is unverified. Verify the complete operation before reporting a successful test.
-
-## Research Notes
-
-The previous matrix, researched October 27, 2026, mixed persistent reference containers with editable file systems and included numerous volatile prices, message quotas, launch dates, and third-party feature reports. Those details are intentionally excluded here because they do not establish Workspace suitability and become outdated quickly.
-
-Vendor documentation was checked for the most consequential write-access distinctions on October 28, 2026. Other classifications inherit cautious assessments from earlier research and are explicitly conditional where the required edit cycle has not been established. No end-to-end account tests were performed as part of this revision. The Duck.ai 5 MB observation comes from the user's reported hands-on test.
-
-Update this matrix when an actual tool test or current vendor documentation changes a platform's Workspace eligibility. Record the file operations and the specific configuration tested.
+For ordinary setup and maintenance, follow the edition's AGENT.md. Use this guide only as needed. Keep One simple; a local text file and an ordinary AI conversation are enough.
