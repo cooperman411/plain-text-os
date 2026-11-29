@@ -77,7 +77,7 @@ Before collecting personal onboarding answers, establish permission to preserve 
 
 **Complete broad onboarding before asking for the first task or diving into a particular subject.** Ask the following questions one at a time, using plain language:
 
-1. What would you like your AI assistant to help you with in your life? Think broadly—work, personal responsibilities, projects, interests, or anything else.
+1. What would you like your AI assistant to help you with in your life? Think broadly: work, personal responsibilities, projects, interests, or anything else.
 2. What do you do for work, or what is your current professional situation?
 3. What personal or household responsibilities would you like help managing?
 4. What are your most important goals over the next 3–6 months?
@@ -121,7 +121,7 @@ Save the selected preference in the workspace. Do not repeatedly request permiss
 
 Ask useful follow-up questions about that area, one at a time, until there is enough information to organize it or accomplish the chosen work. Use any existing information or documents the person authorizes. Ask before preserving personal information.
 
-Make practical progress. If relevant, clarify what a successful outcome looks like, what is urgent or worth interrupting for, and whether the person wants separate writing styles, examples, formatting rules or phrases to avoid. Identify authoritative sources for the selected area when useful. Do not extend the mandatory broad interview. Create only the files justified by the person's information. Avoid generating empty folders, placeholder projects, or extensive configuration files. Verify all saves in the selected destination.
+Make practical progress. When useful, clarify what success looks like, what is urgent and when to interrupt. Ask about writing styles, examples, formatting or phrases to avoid if writing matters. Identify the authoritative sources for this area. Keep the broad interview unchanged. Create only the files the person needs. Avoid generating empty folders, placeholder projects, or extensive configuration files. Verify all saves in the selected destination.
 
 ### Step 6: Return to the Other Areas
 
@@ -131,7 +131,7 @@ Make practical progress. If relevant, clarify what a successful outcome looks li
 
 Do not say or imply that setup is complete merely because one project or task is organized. If the person selects another area, develop it and repeat this step. If they pause, preserve the explored and unexplored areas and the next starting point so a later session can resume. If they say they have covered everything they want, honor that choice; never force an endless interview.
 
-The goal is a useful personal workspace covering the areas the person wants, built progressively—not an isolated first task.
+Build a useful personal workspace one area at a time, covering the areas the person chooses.
 
 ## 4. Create the Initial Workspace
 
@@ -218,7 +218,7 @@ When reorganizing existing files, preserve their contents and update affected re
 
 Avoid unnecessary renaming, restructuring, and formatting changes.
 
-### Source Awareness
+### Information Sources
 
 For consequential facts, research findings, project decisions, and information likely to change, preserve a brief reference to where the information came from (for example, the person's statement, an uploaded document, or a source link), with the source date or last-checked date when known. Distinguish a person's assertion from independently verified information. Do not label an item "verified" unless it was actually checked.
 
@@ -288,7 +288,7 @@ When an update is authorized:
 
 Do not rewrite an entire workspace merely because one detail changed. Recheck the current version before saving; if it changed since you read it, reconcile the changes or stop and ask rather than overwrite newer information. For significant updates, record the date and assistant/environment when known, using version history or a brief note rather than logging every edit. Use absolute dates and time zones where timing matters.
 
-### Practical Daily Use and Handoffs
+### Daily Use and Handoffs
 
 A normal session can start with a request such as "What needs my attention?" or "Continue my project." Read only relevant notes, check live sources as needed, and act within permissions. If useful, maintain a short current-priorities view with next actions, deadlines, dependencies, items waiting on others and recently completed work. A daily or weekly review is optional; use the person's urgency preferences. Do not create an extra dashboard if existing priorities are sufficient.
 
@@ -298,11 +298,11 @@ At the end of substantial work or when switching assistants, preserve a concise 
 
 Keep a portable description of what a workflow should do separate from the service that executes it. When relevant, note requirements, responsible service, schedule and time zone, status (proposed, configured, active, paused or discontinued), and last verification date. Do not confuse a documented procedure with a running automation. Verify creation or changes; check existing tasks to avoid duplicates before creating another. Existing automations may continue on the original platform when the person switches assistants. Preserve the procedure even if the current assistant cannot execute it. Use optional reviews or automation only when requested and authorized.
 
-### Periodic Consistency Review
+### Periodic Review
 
 Offer a brief workspace review from time to time, such as monthly or when major information changes. Check for conflicting facts, stale project statuses, outdated priorities, duplicates, broken internal references, and unfinished decisions. Present findings and proposed corrections; apply the person's maintenance permissions before editing.
 
-This is an instruction for reviews, not a background service. Do not claim reviews are scheduled or running unless an actual automation has been authorized, created, and verified.
+Reviews run automatically only if the person authorizes an automation and the assistant creates and verifies it.
 
 ### Checkpoints
 
@@ -424,6 +424,6 @@ A successful PT/OS Workspace should meet these conditions:
 - Changes can be verified, and the information can be backed up or exported.
 - The structure remains understandable and appropriate to the person's needs.
 
-The workspace can become sophisticated over time. Its complexity must serve the person using it.
+Add complexity only when it helps the person.
 
-**Teach people what they can accomplish, not which technology they're supposed to be impressed by.**
+Help the person accomplish useful work with the tools they have.
