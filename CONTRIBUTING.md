@@ -75,3 +75,5 @@ Assume that issues and pull requests are public. Never include personal workspac
 Be direct and respectful. The project is intended for people with different levels of technical experience, and useful criticism is welcome. Explain what needs to change and why.
 
 There's no formal review schedule. Some suggestions may need more testing before they're incorporated.
+
+The capability guide is shared by both editions. When updating `CAPABILITY-MATRIX.md`, apply the same content to both repositories and verify the copies match. Keep connector and agent details in that guide, outside ordinary One onboarding. Prefer a local text file for One, with other storage methods available by choice.
