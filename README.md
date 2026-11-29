@@ -9,7 +9,7 @@ PT/OS Workspace gives your AI a set of plain text files it can read, organize, a
 Paste this prompt into your AI assistant.
 
 ```text
-Help me set up PT/OS Workspace. Read this public repository for instructions only, then ask me where I want my files saved:
+Help me set up PT/OS Workspace. Read this public repository for instructions only, ask where I want my files saved, and guide me one question at a time:
 https://github.com/cooperman411/plain-text-os
 ```
 
@@ -25,12 +25,12 @@ You can use the **Start** prompt without installing anything. If your AI cannot 
 
 ## Which PT/OS Version Should You Use?
 
-PT/OS comes in two versions:
+PT/OS is one product with two editions:
 
 - **PT/OS Workspace (this repository):** An AI-managed collection of files for ongoing projects, priorities, and workflows. Your AI needs access to persistent storage where it can read and update files.
 - **[PT/OS One](https://github.com/cooperman411/plain-text-os-one):** A single portable document you can paste into an AI conversation or upload where supported. It works without file-management tools.
 
-Choose the version that fits how you use AI. Neither requires you to start with the other.
+Choose the edition that fits how you want to store and maintain your information. Neither is a prerequisite for the other, and either can use advanced AI tools when available. You can ask your AI to move between editions, keeping your original as a backup and choosing one master copy.
 
 ## What Can It Do?
 
@@ -74,7 +74,7 @@ Choose where your files will live. If you choose local storage, pick a folder yo
 
 Plain text is the preferred format because it's widely supported, easy to back up, and independent of a particular application. Other formats, including Google Docs, can work when your AI has the necessary access. If you use a service-specific format, keep an exportable copy of your information.
 
-Your AI should verify that it can read and update files in the chosen location before creating your workspace.
+Your AI should verify the chosen location by creating a small approved file, reading it, editing it, and reading the updated version back before building your workspace.
 
 ## Found Something Useful? Add It.
 
@@ -96,6 +96,10 @@ Your AI can maintain task lists, update project information, record decisions, a
 Each workspace includes instructions that help another AI understand how the files are organized and how you prefer to work. If you switch AI assistants, give the new one access to your files and those instructions. It can continue working with your existing information, provided it has compatible tools.
 
 PT/OS preserves the information you choose to save. It doesn't automatically extract previous conversations or synchronize the built-in memories of different AI services.
+
+## Using it day to day
+
+Try asking "Continue my project," "What needs my attention?" or "Record this decision." Your AI reads the relevant files and checks authorized current sources when necessary. If useful, it can track dependencies, next actions, tool access, or a short handoff for another assistant. A dashboard, review routine, or automation is optional; none requires a predefined folder structure.
 
 ## Privacy and Ownership
 
@@ -124,6 +128,8 @@ Your AI uses the technical documentation during setup. You're welcome to read it
 PT/OS is an open project. If something doesn't work, is confusing, or could be improved, [open a GitHub issue](https://github.com/cooperman411/plain-text-os/issues). Include which AI you used, what you tried, and what happened. Corrections to the capability matrix are especially useful because AI capabilities and pricing change frequently.
 
 Please keep personal information, passwords, and private workspace files out of public issues.
+
+Some optional operational ideas were inspired by [a-makelky's binder gist](https://gist.github.com/a-makelky/c8a4ed34b02649d62050061c3d6664eb), adapted to PT/OS's flexible approach.
 
 ## License
 
