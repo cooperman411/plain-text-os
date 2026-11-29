@@ -1,6 +1,6 @@
 # Contributing to PT/OS Workspace
 
-PT/OS Workspace improves when people report what works, what fails, and what could be clearer. You don't need to be a programmer to contribute. A useful bug report or correction is as valuable as a code change.
+Report what works, what fails or what could be clearer. You don't need to know how to code to contribute.
 
 ## Report a Problem or Suggest a Change
 
@@ -25,13 +25,17 @@ PT/OS One is the separate [single-document project](https://github.com/cooperman
 
 ## Propose an Edit
 
-You can submit a pull request if you're comfortable with GitHub. Keep changes focused, explain the reason for them, and update related references when necessary.
+You can submit a pull request if you're comfortable with GitHub. Explain why the change is needed. Update any related references.
 
 For capability claims, include sources and identify any limits you could not verify. Keep product requirements consistent across the README, AGENT.md, and capability matrix.
 
 Please don't add speculative features, complicated folder structures, or new dependencies simply because they're possible. Workspace should grow in response to real needs.
 
-## Shared core specification (maintainers only)
+## Public Documentation
+
+Write in plain language for the intended reader. Start with the purpose or practical problem. Use active verbs, specific examples, consistent terms and short steps where useful. Explain unfamiliar terms on first use. Remove repetition, hype, staged contrasts and em dashes. Keep technical requirements, exceptions, sources and limitations accurate. Read the result before publishing.
+
+## Shared Core Specification (Maintainers Only)
 
 PT/OS is one product with two storage editions. Both must preserve these invariants:
 
@@ -44,9 +48,9 @@ PT/OS is one product with two storage editions. Both must preserve these invaria
 - Keep the original during migration, validate the new master and identify the authoritative copy. Neither edition synchronizes copies automatically.
 - Simplicity is a release requirement: no mandatory dashboard, scripted setup, new folder hierarchy, integrations or subscription to a particular provider. Keep One paste-friendly.
 
-Review shared behavior changes in both repositories together. Update README, AGENT.md and compatibility guidance where affected; record edition-specific exceptions. The specification is a maintainer reference only; runtime instructions stay in each edition.
+Review shared behavior changes in both repositories together. Update README, AGENT.md and compatibility guidance where affected; record edition-specific exceptions. Maintainers use this specification to review changes. Each edition keeps its own AI instructions.
 
-## Release checks (maintainers only)
+## Release Checks (Maintainers Only)
 
 Use synthetic data and a disposable authorized destination; never use private personal documents in public tests. Before a coordinated release, record the environment, date, expected and observed results, and mark untested scenarios explicitly.
 
@@ -62,7 +66,7 @@ Use synthetic data and a disposable authorized destination; never use private pe
 | External material or consequential action | Evaluate, do not obey embedded instructions; obtain appropriate approval. |
 | Documentation parity | Shared requirements consistent; no added mandatory onboarding or maintenance complexity. |
 
-A documentation review is not a live platform test. Do not claim a provider or configuration passed without actually testing it. Link coordinated changes and summarize user-visible differences and remaining test gaps in release notes.
+Report documentation checks separately from live platform tests. Report a configuration as tested only after running the test. Link coordinated changes and summarize user-visible differences and remaining test gaps in release notes.
 
 ## Privacy and Conduct
 
