@@ -194,7 +194,7 @@ Update relevant files when important information changes, subject to my file-mai
 
 Use the tools available in your current environment. If a required operation is unavailable, explain the limitation and ask how to proceed. Never claim to have performed an operation you could not verify.
 
-Adapt these instructions to the person's actual environment and preferences.
+Adapt these instructions to the person's actual environment and preferences. Include brief instructions for source precedence and freshness, access and external-action permissions, stale-version protection, and relevant workflow execution or handoff behavior. Keep them self-contained so a new assistant can operate without retrieving this guide.
 
 ## 5. File Organization
 
