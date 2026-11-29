@@ -1,10 +1,10 @@
 # PT/OS Capability Matrix
 
-**PT/OS Workspace: Can this AI maintain files that you own?**
+This guide helps determine whether your AI can maintain files you own.
 
 Reviewed: October 28, 2026. This document replaces the earlier single-file-first recommendations. It focuses on whether an AI can read, create, and update files in persistent storage. Product features change quickly, so verify capabilities in the account and environment being used.
 
-The matrix is technical reference material for `AGENT.md` and for anyone comparing platforms. The user does not need to read it to begin setup.
+Your AI uses this guide during setup. You can also use it to compare platforms.
 
 ## What Qualifies for Workspace?
 
@@ -17,7 +17,7 @@ PT/OS Workspace requires all of the following:
 5. **Verify:** The AI can confirm that its changes were saved to the intended location.
 6. **Export:** The person can retrieve or export the files independently of the AI service.
 
-These are requirements of the *configured tools*, not properties of a model name. A chat assistant, desktop agent, cloud agent, and connected app can behave differently even when they use the same model.
+Check the tools available in the current configuration. A chat assistant, desktop agent, cloud agent, and connected app can behave differently even when they use the same model.
 
 **Do not count uploaded reference files or chat history as writable storage.** A Project, Library, Gem, Notebook, or similar collection may remember uploaded documents but still leave the user responsible for replacing them. That is not sufficient for PT/OS Workspace.
 
@@ -27,7 +27,7 @@ These are requirements of the *configured tools*, not properties of a model name
 - **Conditional route:** A capable product or connector may support Workspace, but the required editing and persistence have not been established for the specific configuration. Test before recommending.
 - **PT/OS One route:** Ordinary chat or uploaded-file access does not provide reliable persistent write-back. Use the separate single-document product.
 
-No classification guarantees that a particular account, plan, permission set, or device will work.
+Test the actual account, plan, permissions and device before relying on a classification.
 
 ### Mandatory File Test
 
@@ -199,7 +199,7 @@ For a Workspace transfer, verify the destination's read/write tools before movin
 4. Run the create → read → update → read-back test before describing a configuration as Workspace-compatible.
 5. Do not recommend manual re-upload or copy-and-paste as a Workspace solution. That is the purpose of PT/OS One.
 6. Do not buy a subscription, connect a service, publish content, or enable broad filesystem access without the person's approval.
-7. State what is unverified. A vendor feature description is not a completed end-to-end test.
+7. State what is unverified. Verify the complete operation before reporting a successful test.
 
 ## Research Notes
 
@@ -207,4 +207,4 @@ The previous matrix, researched October 27, 2026, mixed persistent reference con
 
 Vendor documentation was checked for the most consequential write-access distinctions on October 28, 2026. Other classifications inherit cautious assessments from earlier research and are explicitly conditional where the required edit cycle has not been established. No end-to-end account tests were performed as part of this revision. The Duck.ai 5 MB observation comes from the user's reported hands-on test.
 
-Update this matrix when an actual tool test or current vendor documentation changes a platform's Workspace eligibility. Prioritize file behavior over plan marketing, and record the configuration tested rather than declaring a whole AI brand compatible.
+Update this matrix when an actual tool test or current vendor documentation changes a platform's Workspace eligibility. Record the file operations and the specific configuration tested.
