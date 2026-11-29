@@ -31,7 +31,7 @@ No classification guarantees that a particular account, plan, permission set, or
 
 ### Mandatory File Test
 
-Before creating a workspace, ask approval to use an intended storage location. Create a small test file, read it back, edit that same file, and read the revision back. Confirm that it is saved in persistent storage the person can access. If the test fails, explain the missing capability and stop Workspace setup. Never infer write access from a connector's ability to search or summarize files.
+Before creating a workspace, ask approval to use an intended storage location. Create a small test file (or use an approved initial file), read it back, edit that same file, and read the revision back. Remove a temporary test file only with authorization. Confirm that it is saved in persistent storage the person can access. If the test fails, explain the missing capability and stop Workspace setup. Never infer write access from a connector's ability to search or summarize files.
 
 ## Platform Summary
 
@@ -189,7 +189,7 @@ Workspace prefers plain-text files, including `.md` and `.txt`, because they are
 
 A document in a cloud service is not automatically available to every AI. When changing providers, check access permissions, document formats, embedded links, and dependent connectors. Keep `START-HERE.md`, or an equivalent entry document, self-contained so another AI can understand the workspace without retrieving the original PT/OS repository.
 
-For a Workspace transfer, verify the destination's read/write tools before moving the master files. Preserve the originals until the person confirms that the new copy works.
+For a Workspace transfer, verify the destination's read/write tools before moving the master files. Preserve the originals until the person confirms that the new copy works. When moving between editions, verify the new master, preserve or explicitly agree to summarize essential information, and choose one authoritative copy. No automatic synchronization is implied.
 
 ## Guidance for AI Assistants
 

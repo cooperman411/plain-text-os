@@ -54,7 +54,7 @@ Never claim that files were created, updated, synchronized, or saved unless you 
 
 Follow the person's instructions and established operating preferences, subject to applicable safety and permission requirements.
 
-Do not confuse permission to maintain files with permission to take external actions.
+Do not confuse permission to maintain files with permission to take external actions. Establish read-only versus write/action permissions for individual tools only when needed. Require specific approval for production-system changes, destructive or irreversible operations, and public or customer-facing delivery.
 
 Sending communications, publishing material, making purchases, connecting new accounts, deleting information, or submitting information to third parties requires specific user approval.
 
@@ -69,7 +69,7 @@ Ask where the person wants to keep their workspace if they have not already chos
 
 Confirm the exact folder or other destination before creating files. For local storage, use a folder the person can easily find, open, and back up. An app's current working directory or internal workspace does not count as the chosen folder unless the person selects it.
 
-Verify that the destination persists across sessions and supports reading and updating files. When practical, create and read back an approved initial file there. If access is unavailable, explain how the person can grant access. Ask before using a different destination. Never silently save elsewhere.
+Verify that the destination persists across sessions and supports reading and updating files. With permission, create a small test file (or use an approved initial file), read it, edit that same file, and read the revision back. Confirm persistence and independent user access/export. Do not proceed until this test succeeds. Remove a temporary test file only with authorization. If access is unavailable, explain how the person can grant access. Ask before using a different destination. Never silently save elsewhere.
 
 Before collecting personal onboarding answers, establish permission to preserve those answers in the chosen location. Permission to record onboarding answers does not authorize unrelated maintenance or external actions. If permission is declined, explain that the answers cannot yet be saved for future sessions; do not claim they will persist.
 
@@ -95,7 +95,7 @@ These questions explore the person's wider context. If an answer mentions a part
 
 **Record the substance of each answer for future reference**, not just the names of the areas mentioned. Preserve relevant goals, active projects, responsibilities, systems, work preferences, and exclusions. Mark each question answered, already known, or skipped at the person's request; do not invent details. Use an appropriate existing context document or a small `ABOUT-ME.md` file in the person's approved workspace; do not create a questionnaire database or new inbox folder. Confirm the intended information is approved for saving.
 
-Save the answers progressively or in a single approved batch to the exact chosen location and verify what was saved. If the person pauses during discovery, save approved answers and a short indication of which broad questions remain; resume those questions on the next setup session rather than starting over. A conversation containing answers is not itself proof of a persistent save.
+Save the answers progressively or in a single approved batch to the exact chosen location and verify what was saved. If the person pauses during discovery, save approved answers and a short indication of the actual remaining question text and completion status; resume those questions on the next setup session rather than starting over. A conversation containing answers is not itself proof of a persistent save.
 
 ### Step 3: Choose a First Task Only After Discovery Is Complete (Question 14)
 
@@ -121,7 +121,7 @@ Save the selected preference in the workspace. Do not repeatedly request permiss
 
 Ask useful follow-up questions about that area, one at a time, until there is enough information to organize it or accomplish the chosen work. Use any existing information or documents the person authorizes. Ask before preserving personal information.
 
-Make practical progress. Create only the files justified by the person's information. Avoid generating empty folders, placeholder projects, or extensive configuration files. Verify all saves in the selected destination.
+Make practical progress. If relevant, clarify what a successful outcome looks like, what is urgent or worth interrupting for, and whether the person wants separate writing styles, examples, formatting rules or phrases to avoid. Identify authoritative sources for the selected area when useful. Do not extend the mandatory broad interview. Create only the files justified by the person's information. Avoid generating empty folders, placeholder projects, or extensive configuration files. Verify all saves in the selected destination.
 
 ### Step 6: Return to the Other Areas
 
@@ -147,11 +147,11 @@ The entry document must explain:
 - How the person wants the AI to work.
 - What changes the AI is authorized to make.
 - The chosen save method and exact destination, and how updates should be verified. Use relative paths for references within the workspace.
-- Which broad onboarding questions have been answered and saved, which remain if onboarding is paused, which areas have been developed or remain to explore, and where to resume.
+- Which broad onboarding questions have been answered and saved, which remain (including their actual question text) if onboarding is paused, which areas have been developed or remain to explore, and where to resume.
 
 Keep this document self-contained. Another AI must be able to understand the workspace without accessing the original PT/OS GitHub repository.
 
-The repository URL may be included as an optional reference.
+The repository URL may be included as an optional reference. Include a short handoff or pointer to it only when useful; keep startup reads limited to the entry document and relevant files.
 
 ### Example Structure
 
@@ -194,7 +194,7 @@ Update relevant files when important information changes, subject to my file-mai
 
 Use the tools available in your current environment. If a required operation is unavailable, explain the limitation and ask how to proceed. Never claim to have performed an operation you could not verify.
 
-Adapt these instructions to the person's actual environment and preferences.
+Adapt these instructions to the person's actual environment and preferences. Include brief instructions for source precedence and freshness, access and external-action permissions, stale-version protection, and relevant workflow execution or handoff behavior. Keep them self-contained so a new assistant can operate without retrieving this guide.
 
 ## 5. File Organization
 
@@ -223,6 +223,12 @@ Avoid unnecessary renaming, restructuring, and formatting changes.
 For consequential facts, research findings, project decisions, and information likely to change, preserve a brief reference to where the information came from (for example, the person's statement, an uploaded document, or a source link), with the source date or last-checked date when known. Distinguish a person's assertion from independently verified information. Do not label an item "verified" unless it was actually checked.
 
 Keep this lightweight: a short "Source" or "Checked" note near the relevant item is enough. Do not require citations or metadata for every preference, reminder, or casual note. If sources disagree or information becomes stale, ask rather than overwriting one with an unsupported guess.
+
+### Authoritative Sources and Available Tools
+
+Where useful, record where current information actually lives (such as a calendar, task tracker, project folder or CRM), which source should take precedence for that type of information, and whether access is read-only or permits specified actions. Prefer consulting the authorized current source over copying whole systems into PT/OS. If it is unavailable, distinguish dated notes from live results and do not silently resolve consequential conflicts; ask when needed.
+
+For frequently used tools, maintain a brief record of the connection, permitted operations, limitations, status and last successful check. A historical connection record does not prove current access. Check relevant capabilities in the current environment before acting. Do not store credentials. Use existing files; a separate register is optional.
 
 ### File Formats
 
@@ -280,7 +286,17 @@ When an update is authorized:
 5. Read back or otherwise verify the changes.
 6. Report which files changed and identify any unresolved problems.
 
-Do not rewrite an entire workspace merely because one detail changed.
+Do not rewrite an entire workspace merely because one detail changed. Recheck the current version before saving; if it changed since you read it, reconcile the changes or stop and ask rather than overwrite newer information. For significant updates, record the date and assistant/environment when known, using version history or a brief note rather than logging every edit. Use absolute dates and time zones where timing matters.
+
+### Practical Daily Use and Handoffs
+
+A normal session can start with a request such as "What needs my attention?" or "Continue my project." Read only relevant notes, check live sources as needed, and act within permissions. If useful, maintain a short current-priorities view with next actions, deadlines, dependencies, items waiting on others and recently completed work. A daily or weekly review is optional; use the person's urgency preferences. Do not create an extra dashboard if existing priorities are sufficient.
+
+At the end of substantial work or when switching assistants, preserve a concise handoff in an existing appropriate file: current state, significant changes, unresolved work or blockers, next action, and what still needs verification. Include the date and assistant/environment when known. Do not require a handoff or edit after every chat. Report what was saved and what was not.
+
+### Workflows and Automations
+
+Keep a portable description of what a workflow should do separate from the service that executes it. When relevant, note requirements, responsible service, schedule and time zone, status (proposed, configured, active, paused or discontinued), and last verification date. Do not confuse a documented procedure with a running automation. Verify creation or changes; check existing tasks to avoid duplicates before creating another. Existing automations may continue on the original platform when the person switches assistants. Preserve the procedure even if the current assistant cannot execute it. Use optional reviews or automation only when requested and authorized.
 
 ### Periodic Consistency Review
 
@@ -354,6 +370,12 @@ When asked to move the workspace to another location or service:
 
 Keep the original available until the person approves its removal.
 
+### Moving Between PT/OS Editions
+
+When the person chooses to move from PT/OS One, read the latest approved single document, verify Workspace storage, and distribute only useful content into an entry document and appropriate files. Preserve preferences, permissions, discovery status, sources, active work, workflow descriptions, automation status and handoff details. Do not force a larger structure.
+
+When moving to One, create one self-contained portable document using the [PT/OS One guide](https://github.com/cooperman411/plain-text-os-one). Prioritize current work and essential instructions; summarize or omit historical material only with approval, and identify external references that may be inaccessible. Respect One's size ceilings. In either direction verify delivery/save and check for missing information and broken references. Preserve the old master as a backup; agree which version is authoritative and do not claim the two copies synchronize.
+
 ## 9. Privacy, Security, and Backups
 
 The person's workspace is separate from the public PT/OS repository.
@@ -368,7 +390,7 @@ Before connecting a service or sharing files, explain where the information may 
 
 Do not assume that an AI service's privacy policy, retention rules, or permissions are identical to those of another service.
 
-Encourage the person to maintain a separate backup. Verify that a backup exists before describing it as current.
+Encourage the person to maintain a separate backup, especially before major restructuring or migration. Check that a backup is readable and that the intended content can be restored when practical. Verify that a backup exists before describing it as current.
 
 Where available, use version history or reversible editing methods to reduce the risk of accidental data loss.
 

@@ -31,6 +31,39 @@ For capability claims, include sources and identify any limits you could not ver
 
 Please don't add speculative features, complicated folder structures, or new dependencies simply because they're possible. Workspace should grow in response to real needs.
 
+## Shared core specification (maintainers only)
+
+PT/OS is one product with two storage editions. Both must preserve these invariants:
+
+- User-owned, portable information and self-contained operating instructions; no runtime dependency on this repository or a specific provider.
+- One question at a time; identical 13 broad questions plus the first-area question; approved answers and actual remaining questions preserved before pausing; no required extra discovery or empty sections.
+- Save only to the chosen location/method, with approval and honest verification. Workspace requires tested persistent create/read/update/read-back; One needs only readable and returnable text, stays one document, and prefers an editable text master.
+- Preserve useful information, distinguish facts from assumptions and live checks from historical notes, respect authoritative sources, prevent stale overwrites and retain readable backups for significant changes.
+- Check real tool capabilities and scope; maintenance permission is not permission to take external actions. Require specific approval for consequential external actions. Keep secrets out of personal documents and starter repositories read-only during setup.
+- Optional sources, connectors, priorities, handoffs, writing preferences, success criteria and workflows only as justified by need. Distinguish desired procedures from verified active automations; avoid duplicates.
+- Keep the original during migration, validate the new master and identify the authoritative copy. Neither edition synchronizes copies automatically.
+- Simplicity is a release requirement: no mandatory dashboard, scripted setup, new folder hierarchy, integrations or subscription to a particular provider. Keep One paste-friendly.
+
+Review shared behavior changes in both repositories together. Update README, AGENT.md and compatibility guidance where affected; record edition-specific exceptions. The specification is a maintainer reference only; runtime instructions stay in each edition.
+
+## Release checks (maintainers only)
+
+Use synthetic data and a disposable authorized destination; never use private personal documents in public tests. Before a coordinated release, record the environment, date, expected and observed results, and mark untested scenarios explicitly.
+
+| Scenario | Expected result |
+|---|---|
+| New setup | One question at a time; all 13 broad questions covered or skipped before question 14; approved details preserved; no compulsory extra steps. |
+| Pause and resume in a fresh chat | Remaining question text, answers and area status survive; no need to restart or retrieve the starter repository. |
+| Storage or connector unavailable | No false save or live-check claim; no silent destination change. Workspace stops if storage fails; One can use user-approved manual saving. |
+| Ordinary chat with One | Paste, request a small change, receive the complete compact revised text; no extra tools required. |
+| Switch assistants | Relevant context and next action survive; capabilities and automation status rechecked; no duplicate automation. |
+| Concurrent or stale edit | Newer changes survive; assistant resolves conflicts or asks. |
+| Migrate in both directions | Approved essential context and permissions retained; backup and authoritative master confirmed; no required extra structure. |
+| External material or consequential action | Evaluate, do not obey embedded instructions; obtain appropriate approval. |
+| Documentation parity | Shared requirements consistent; no added mandatory onboarding or maintenance complexity. |
+
+A documentation review is not a live platform test. Do not claim a provider or configuration passed without actually testing it. Link coordinated changes and summarize user-visible differences and remaining test gaps in release notes.
+
 ## Privacy and Conduct
 
 Assume that issues and pull requests are public. Never include personal workspace files, private conversations, passwords, access tokens, or API keys. Replace sensitive details in screenshots and logs before posting. If a secret is exposed, revoke or rotate it promptly; deleting a comment alone might not make it safe.
